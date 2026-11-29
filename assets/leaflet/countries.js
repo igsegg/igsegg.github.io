@@ -15,9 +15,9 @@ var euCountries = {"type":"FeatureCollection","features":[ //canada, inglaterra,
 var country_members = {
 	"Chile": "Javier Norambuena",
 	"Australia": "Tirthankar Ghosh",
-	"Canada": "Brittany Main, Peter Wray",
+	"Canada": "Peter Wray",
 	"Japan": "Pia Ataka",
-	"United Kingdom": "Harley R. McCourt, Sharman Jones, Nathaniel Baurley, Tomos Morgan, Emily Adams",
+	"United Kingdom": "Emily Adams",
 	"United States of America": "Michael Shahin",
 	"India": "Tirthankar Ghosh",
 }

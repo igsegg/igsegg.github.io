@@ -414,6 +414,24 @@ section[id] { scroll-margin-top: var(--header-h); }
   .split-logo img { max-width: 10rem; }
 }
 
+/* Imagen de fondo en el hero de la página principal */
+.hero.hero-bg {
+  /* La capa blanca semitransparente mantiene el texto legible; ajusta .55 a tu gusto */
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
+    url("../images/cerro_castillo.jpg") center / cover no-repeat;
+
+  /* Opcional: ocupar toda la pantalla como antes */
+  min-height: calc(100vh - var(--header-h));
+  display: grid;
+  align-content: center;
+}
+
+/* Opcional: efecto parallax solo en escritorio (en móvil falla o va lento) */
+@media (min-width: 62rem) and (hover: hover) {
+  .hero.hero-bg { background-attachment: scroll, fixed; }
+}
+
 /* ==========================================================================
    Páginas de texto largo (becas, premios, etc.)
    ========================================================================== */
@@ -489,3 +507,22 @@ section[id] { scroll-margin-top: var(--header-h); }
 .notfound img { height: 4rem; width: auto; margin: 0 auto 1.5rem; }
 .notfound .code { margin: 0; font-size: clamp(5rem, 18vw, 9rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--accent); }
 .notfound p { color: #334155; font-size: 1.2rem; }
+
+
+
+/* Crédito de la foto de fondo */
+.hero.hero-bg { position: relative; }
+
+.photo-credit {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.75rem;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.78rem;
+  color: #fff;
+  background: rgba(3, 105, 161, 0.55);
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+.photo-credit a { color: inherit; }
