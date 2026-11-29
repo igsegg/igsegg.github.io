@@ -118,17 +118,22 @@
   <script src="assets/leaflet/countries.js"></script>
   <script>
     const map = L.map("map", { scrollWheelZoom: false }).setView([20, 0], 2);
-
+ 
     map.createPane("labels");
     map.getPane("labels").style.zIndex = 650;
     map.getPane("labels").style.pointerEvents = "none";
-
-    const attribution =
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, &copy; <a href="https://carto.com/attribution">CARTO</a>';
-
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png", { attribution }).addTo(map);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}.png", { attribution, pane: "labels" }).addTo(map);
-
+ 
+    // CARTO exige una API key gratuita (https://carto.com/basemaps/apikey).
+    // Si la pegas aquí se usa el mapa claro de CARTO; si la dejas vacía se usa OpenStreetMap.
+    const CARTO_KEY = "cb1_5ht4_1_803d4b54cfe1446d0189085a";
+ 
+    const osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+ 
+    const attribution = osm + ', &copy; <a href="https://carto.com/attributions">CARTO</a>';
+    const base = "https://{s}.basemaps.cartocdn.com/rastertiles/";
+    L.tileLayer(base + "light_nolabels/{z}/{x}/{y}.png?key=" + CARTO_KEY, { attribution }).addTo(map);
+    L.tileLayer(base + "light_only_labels/{z}/{x}/{y}.png?key=" + CARTO_KEY, { attribution, pane: "labels" }).addTo(map);
+ 
     L.geoJson(euCountries, {
       style: { color: "#0369a1", weight: 1, fillColor: "#0369a1", fillOpacity: 0.15 },
       onEachFeature: (feature, layer) => {
