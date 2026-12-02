@@ -414,20 +414,38 @@ section[id] { scroll-margin-top: var(--header-h); }
   .split-logo img { max-width: 10rem; }
 }
 
-/* Imagen de fondo en el hero de la página principal */
+/* Fondo con imagen en el hero: parte común */
 .hero.hero-bg {
-  /* La capa blanca semitransparente mantiene el texto legible; ajusta .55 a tu gusto */
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
-    url("../images/cerro_castillo.jpg") center / cover no-repeat;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
 
-  /* Opcional: ocupar toda la pantalla como antes */
+/* Opcional: ocupar toda la pantalla (solo en las páginas donde lo quieras) */
+.hero.hero-full {
   min-height: calc(100vh - var(--header-h));
   display: grid;
   align-content: center;
 }
 
-/* Opcional: efecto parallax solo en escritorio (en móvil falla o va lento) */
+/* Una clase por página: solo cambia la imagen */
+.hero.hero-bg--home {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
+    url("../images/cerro_castillo.jpg");
+}
+.hero.hero-bg--seminars {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
+    url("../images/seminars.jpg");
+}
+.hero.hero-bg--award {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
+    url("../images/award.jpg");
+}
+
+/* Opcional: parallax solo en escritorio */
 @media (min-width: 62rem) and (hover: hover) {
   .hero.hero-bg { background-attachment: scroll, fixed; }
 }
