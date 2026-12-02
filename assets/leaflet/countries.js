@@ -18,6 +18,6 @@ var country_members = {
 	"Canada": "Peter Wray",
 	"Japan": "Pia Ataka",
 	"United Kingdom": "Emily Adams",
-	"United States of America": "Michael Shahin",
+	"United States of America": "Michael Shahin, Hayden Pearson",
 	"India": "Tirthankar Ghosh",
 }
