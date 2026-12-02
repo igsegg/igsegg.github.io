@@ -437,12 +437,18 @@ section[id] { scroll-margin-top: var(--header-h); }
 .hero.hero-bg--seminars {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
-    url("../images/seminars.jpg");
+    url("../images/supraglacier-river.jpg");
 }
 .hero.hero-bg--award {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
-    url("../images/award.jpg");
+    url("../images/walking-glacier.jpg");
+}
+
+.hero.hero-bg--aboutus {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
+    url("../images/himalayas.jpg");
 }
 
 /* Opcional: parallax solo en escritorio */
@@ -544,3 +550,10 @@ section[id] { scroll-margin-top: var(--header-h); }
   backdrop-filter: blur(4px);
 }
 .photo-credit a { color: inherit; }
+
+
+.hero.hero-tall {
+  min-height: 55vh;
+  display: grid;
+  align-content: center;
+}
